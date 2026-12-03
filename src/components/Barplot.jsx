@@ -1,12 +1,13 @@
-import { scaleLinear, scaleBand, range } from "d3";
+import { scaleLinear, scaleBand } from "d3";
 
-export default function Barplot({ data }) {
-  const width = 700;
-  const height = 425;
+export default function Barplot({ width, height, data }) {
+  const sortedData = [...data].sort(
+    (a, b) => b.count - a.count
+  );
 
-  const sortedData = [...data].sort((a, b) => b.count - a.count);
-
-  const xScale = scaleLinear().domain([0, 55]).range([0, width]);
+  const xScale = scaleLinear()
+    .domain([0, 55])
+    .range([0, width]);
 
   const yScale = scaleBand()
     .domain(sortedData.map((d) => d.name))
@@ -14,7 +15,7 @@ export default function Barplot({ data }) {
     .paddingInner(0.4)
     .paddingOuter(0.1);
 
-  const ticks = range(0, 56, 5);
+  const ticks = xScale.ticks(10);
 
   return (
     <svg viewBox={`-10 0 ${width + 20} ${height}`}>
@@ -45,7 +46,7 @@ export default function Barplot({ data }) {
 
       {sortedData.map((d) => {
         const barWidth = xScale(d.count);
-        const inside = d.count >= 9;
+        const inside = d.count > 7;
 
         return (
           <g key={d.name}>
