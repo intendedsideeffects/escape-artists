@@ -10,14 +10,17 @@ export default function App() {
         <p>Number of laboratory-acquired infections, 1970–2021</p>
       </header>
 
-      <Barplot data={data} />
+      <Barplot
+        width={700}
+        height={425}
+        data={data}
+      />
 
       <footer>
         <p>
-          Sources: Laboratory-Acquired Infection Database; American Biological
-          Safety Association
+          Sources: Laboratory-Acquired Infection Database;
+          American Biological Safety Association
         </p>
-
         <p className="credit">Inspired by The Economist</p>
       </footer>
     </main>
